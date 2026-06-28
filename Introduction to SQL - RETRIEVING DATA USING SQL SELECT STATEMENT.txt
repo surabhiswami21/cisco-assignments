@@ -1,0 +1,37 @@
+Introduction to SQL - RETRIEVING DATA USING SQL SELECT STATEMENT
+
+1). Determine the structure of DEPT Table and its contents.
+
+Ans--
+
+(i) To display the structure of DEPT table
+
+Command:
+
+DESC DEPT;
+
+(ii) To display the contents of DEPT table
+
+Command:
+
+SELECT * FROM DEPT;
+
+2). Determine the structure of EMP table and its contents.
+
+Ans--
+
+Command:
+
+DESC EMP;
+
+Command:
+
+SELECT * FROM EMP;
+
+3). Display the Ename and Deptno from Emp table whose Empno is 7788.
+
+Ans--
+
+SELECT ENAME, DEPTNO
+FROM EMP
+WHERE EMPNO = 7788;

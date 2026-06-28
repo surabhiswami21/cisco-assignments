@@ -1,0 +1,58 @@
+Introduction to RDBMS - Normalization
+
+II-Normalization:
+
+Ans 1- The table is already in 2nd Normal Form because it has only one primary key, so there is no partial dependency.
+
+Convert to 3rd NF:
+
+(i) Create an Employee table containing EmpNo, Ename, Sal and DeptNo.
+(PK: EmpNo)
+
+(ii) Create a Department table containing DeptNo, Dname and LOC.
+(PK: DeptNo)
+
+---
+
+Ans 2- The table is in 1NF. It can be further normalized into 2NF and 3NF.
+
+2NF:
+
+Student table – RollNo, Name, Age
+(PK: RollNo)
+
+Student_Exam table – RollNo, Exam, Marks, Grade
+(PK: RollNo, Exam)
+
+3NF:
+
+Student – RollNo, Name, Age
+
+Student_Exam – RollNo, Exam, Marks
+
+Grade – Marks_Range, Grade
+
+---
+
+Ans 3- The table is in 1NF, but due to partial dependency it is not in 2NF.
+
+Functional Dependencies:
+
+(EMPNO, PROJECT_NO) → NO_OF_DAYS
+
+PROJECT_NO → CUSTOMERNAME
+
+CUSTOMERNAME depends only on PROJECT_NO, which is a part of the composite primary key, not on the complete key.
+
+This results in:
+
+* Data redundancy (Customer name is repeated for every employee assigned to the same project).
+* Update anomaly (Updating a customer's name requires changes in multiple rows).
+* Insertion anomaly (A new project and customer cannot be added until an employee is assigned).
+* Deletion anomaly (Deleting the last employee of a project also removes the customer details).
+
+Normalize the table into 2NF by splitting it into:
+
+Employee_Project – EMPNO, PROJECT_NO, NO_OF_DAYS
+
+Project – PROJECT_NO, CUSTOMERNAME
